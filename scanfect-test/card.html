@@ -25,6 +25,10 @@ dl{margin:0;background:var(--sf);border-radius:14px;overflow:hidden}dl div{displ
 .view{position:fixed;inset:0;background:#0b101b;color:#fff;display:none;flex-direction:column;justify-content:center;gap:16px;padding:20px;z-index:3}.view.on{display:flex}.view img{max-height:60vh;object-fit:contain;border-radius:12px}
 .toast{position:fixed;left:18px;right:18px;bottom:96px;max-width:444px;margin:auto;background:#1b2230;color:#fff;border-radius:12px;padding:12px 14px;z-index:4;font-size:14px;display:none}.toast.on{display:block}
 .s{color:var(--mu);font-size:14px;margin:0}
+.send{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;z-index:3}.send.on{display:block}.send main{padding-bottom:40px}
+form{display:flex;flex-direction:column;gap:12px}label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+input{font:inherit;font-size:17px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--sf);color:var(--ink)}input:focus{outline:3px solid var(--ac);outline-offset:1px}
+.hint{background:var(--sf);border-radius:12px;padding:12px 14px;font-size:14px;margin:0}.row{display:flex;gap:8px}
 </style></head><body><main>
 <p class="tag">試作のページです。人物と会社は架空で、ボタンを押しても電話などはかかりません。</p>
 <h1>青木 はる さんの名刺</h1>
@@ -36,8 +40,28 @@ dl{margin:0;background:var(--sf);border-radius:14px;overflow:hidden}dl div{displ
 <button class="b b2" data-t="連絡先に追加">連絡先に追加</button>
 <p class="s">表示：<span id="env"></span></p>
 </main>
-<div class="foot"><div><button class="b b1" data-t="自分の名刺を送る">自分の名刺を送る</button></div></div>
+<div class="foot"><div><button class="b b1" id="open">自分の名刺を送る</button></div></div>
 <div class="view" id="view"><img id="vi" alt=""><p id="vc"></p><button class="b b2" id="close">閉じる</button></div>
+<div class="send" id="send"><main>
+<p class="tag">試作です。入力した内容はどこにも送られず、この画面に表示するだけです。</p>
+<h1 id="sh" tabindex="-1">自分の名刺を送る</h1><p class="s">送り先：青木 はる さん</p>
+<div id="f1"><form id="fm" autocomplete="on" novalidate onsubmit="return false">
+<p class="hint">名前の欄を押したとき、キーボードの上に<b>自分の連絡先の候補</b>が出るか見てください。出たら押すと、まとめて入ります。</p>
+<label>名前<input name="name" autocomplete="name" enterkeyhint="next"></label>
+<label>会社<input name="organization" autocomplete="organization" enterkeyhint="next"></label>
+<label>役職<input name="title" autocomplete="organization-title" enterkeyhint="next"></label>
+<label>電話<input name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
+<label>メール<input name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="done"></label>
+<button class="b b1" type="submit">確認する</button>
+<button class="b b2" type="button" id="back">名刺に戻る</button>
+</form></div>
+<div id="f2" hidden>
+<h2>青木 はる さんには、こう届きます</h2>
+<dl id="pv"></dl>
+<p class="hint">試作なので、実際には届いていません。候補が出たか・まとめて入ったかを教えてください（いまのブラウザー：<span id="env2"></span>）。</p>
+<div class="row"><button class="b b2" type="button" id="redo">入力し直す</button><button class="b b1" type="button" id="back2">名刺に戻る</button></div>
+</div>
+</main></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const W=[["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23bfdcf0%22%2F%3E%3Crect%20y%3D%22192%22%20width%3D%22240%22%20height%3D%2248%22%20fill%3D%22%2386a36f%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2298%22%20width%3D%22156%22%20height%3D%2298%22%20fill%3D%22%23f2e6cd%22%2F%3E%3Cpath%20d%3D%22M28%20102%20120%2042l92%2060z%22%20fill%3D%22%238c4a3a%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22120%22%20width%3D%2238%22%20height%3D%2232%22%20fill%3D%22%23dcecf7%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22134%22%20y%3D%22132%22%20width%3D%2234%22%20height%3D%2264%22%20fill%3D%22%235b4335%22%2F%3E%3C%2Fsvg%3E","外壁"],["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23d8e8f2%22%2F%3E%3Crect%20y%3D%22192%22%20width%3D%22240%22%20height%3D%2248%22%20fill%3D%22%2386a36f%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2298%22%20width%3D%22156%22%20height%3D%2298%22%20fill%3D%22%23c9d6dc%22%2F%3E%3Cpath%20d%3D%22M28%20102%20120%2042l92%2060z%22%20fill%3D%22%2334465c%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22120%22%20width%3D%2238%22%20height%3D%2232%22%20fill%3D%22%23dcecf7%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22134%22%20y%3D%22132%22%20width%3D%2234%22%20height%3D%2264%22%20fill%3D%22%235b4335%22%2F%3E%3C%2Fsvg%3E","屋根"],["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23c9def0%22%2F%3E%3Crect%20y%3D%22192%22%20width%3D%22240%22%20height%3D%2248%22%20fill%3D%22%2386a36f%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2298%22%20width%3D%22156%22%20height%3D%2298%22%20fill%3D%22%23e8c9a4%22%2F%3E%3Cpath%20d%3D%22M28%20102%20120%2042l92%2060z%22%20fill%3D%22%234d5a4a%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%22120%22%20width%3D%2238%22%20height%3D%2232%22%20fill%3D%22%23dcecf7%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22134%22%20y%3D%22132%22%20width%3D%2234%22%20height%3D%2264%22%20fill%3D%22%235b4335%22%2F%3E%3C%2Fsvg%3E","全体"]];let tm;
@@ -45,6 +69,14 @@ const say=t=>{const e=document.getElementById('toast');e.textContent=t;e.classLi
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.t)say('「'+b.dataset.t+'」は試作なので動きません。本番ではここから'+(b.dataset.t=='自分の名刺を送る'?'自分の名刺を入力して送ります。':'開きます。'));
  if(b.dataset.v){const w=W[b.dataset.v];document.getElementById('vi').src=w[0];document.getElementById('vc').textContent=w[1];const v=document.getElementById('view');v.classList.add('on');document.getElementById('toast').classList.remove('on');document.getElementById('close').focus()}
- if(b.id=='close')document.getElementById('view').classList.remove('on')});
-document.getElementById('env').textContent=navigator.standalone?'ホーム画面':/CriOS|FxiOS/.test(navigator.userAgent)?'Safari 以外のブラウザー':'ブラウザー';
+ if(b.id=='close')document.getElementById('view').classList.remove('on');
+ if(b.id=='open'){show(1);document.getElementById('send').classList.add('on');document.getElementById('toast').classList.remove('on');document.getElementById('sh').focus()}
+ if(b.id=='back'||b.id=='back2'){document.getElementById('send').classList.remove('on');document.getElementById('open').focus()}
+ if(b.id=='redo'){show(1);document.querySelector('#fm input').focus()}});
+const show=n=>{document.getElementById('f1').hidden=n!=1;document.getElementById('f2').hidden=n!=2;document.getElementById('send').scrollTop=0};
+const L=[['name','名前'],['organization','会社'],['title','役職'],['tel','電話'],['email','メール']];
+document.getElementById('fm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,pv=document.getElementById('pv');pv.textContent='';
+ for(const [k,l] of L){const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=l;v.textContent=f.elements[k].value.trim()||'（空欄）';d.append(t,v);pv.append(d)}
+ document.activeElement.blur();show(2);document.querySelector('#f2 h2').scrollIntoView()});
+const ua=navigator.userAgent,en=/CriOS/.test(ua)?'Chrome':/FxiOS/.test(ua)?'Firefox':/EdgiOS/.test(ua)?'Edge':/iPhone|iPad/.test(ua)?'Safari':'その他';document.getElementById('env').textContent=en;document.getElementById('env2').textContent=en;
 </script></body></html>
