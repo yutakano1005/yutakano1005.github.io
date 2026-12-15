@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>名刺｜Scanfect</title>
+<meta property="og:title" content="名刺が届きました">
+<meta property="og:description" content="Scanfect で作った名刺です。">
+<!-- 名刺の中身はリンクの「#」より後ろにあり、このページを置いているサーバーには送られない。外部の読み込み・計測はしない -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#11151d);--sf:light-dark(#fff,#1a202b);--ink:light-dark(#1b2230,#e8ebf1);--mu:light-dark(#5f687a,#a3abba);--line:light-dark(#d9dde6,#2f3747);--ac:light-dark(#2b4c7e,#8fb0e6);--soft:light-dark(#e3eaf5,#24324a);--on:light-dark(#fff,#11151d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:480px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+button,a.b{font:inherit;color:inherit;border:0;cursor:pointer;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1{font-size:22px;line-height:1.35;margin:4px 0 0}
+.mei{aspect-ratio:91/55;background:light-dark(#fff,#f3f1ea);color:#1b2230;border-radius:8px;padding:16px 20px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgb(20 35 70/.16)}
+.hd{font-size:14px;font-weight:700}.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.ti,.kn{font-size:12px;color:#5f687a}.nm{font-size:25px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.ct{font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}.acts a{min-height:48px;border-radius:12px;background:var(--soft);color:var(--ac);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+dl{margin:0;background:var(--sf);border-radius:14px;overflow:hidden}dl div{display:flex;gap:12px;padding:11px 14px}dl div+div{border-top:1px solid var(--line)}dt{width:60px;flex:none;font-size:13px;color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}
+.b{min-height:50px;border-radius:14px;padding:10px 16px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center}.b.b1{background:var(--ac);color:var(--on);font-weight:700}
+.s{color:var(--mu);font-size:13px;margin:0}
+</style></head><body><main id="m">
+<noscript><p>名刺を表示するには JavaScript を有効にしてください。</p></noscript>
+</main>
+<script>
+(()=>{
+const m=document.getElementById('m');
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)e.setAttribute(x,a[x]);e.append(...k.filter(v=>v!=null&&v!==''));return e};
+let d=null;
+try{const h=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');const b=atob(h+'==='.slice((h.length+3)%4));d=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));if(!d||d.v!==1||typeof d.n!=='string')d=null}catch(e){d=null}
+if(!d){m.append(el('h1',{},'名刺を開けませんでした'),el('p',{class:'s'},'リンクが途中で切れている可能性があります。相手にもう一度送ってもらってください。'));return}
+const g=k=>typeof d[k]==='string'?d[k].slice(0,300):'';
+const n=g('n'),k=g('k'),c=g('c'),t=g('t'),p=g('p'),em=g('m'),a=g('a'),l=g('l');let w=g('w');
+if(w&&!/^https?:\/\//i.test(w))w='https://'+w;
+const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in document;
+const lineUrl=l?(/^https?:\/\//i.test(l)?l:'https://line.me/R/ti/p/'+(l.startsWith('@')?'@'+encodeURIComponent(l.slice(1)):'~'+encodeURIComponent(l))):'';
+const mapUrl=a?(ios?'https://maps.apple.com/?q=':'https://www.google.com/maps/search/?api=1&query=')+encodeURIComponent(a):'';
+document.title=n+' さんの名刺｜Scanfect';
+m.append(el('h1',{},n+' さんの名刺'));
+m.append(el('div',{class:'mei',role:'img','aria-label':[c,t,n].filter(Boolean).join(' ')+' の名刺'},
+ el('div',{class:'hd'},c),
+ el('div',{class:'mid'},t?el('div',{class:'ti'},t):null,el('div',{class:'nm'},n),k?el('div',{class:'kn'},k):null),
+ ...[p,em,a].filter(Boolean).map(v=>el('div',{class:'ct'},v))));
+const acts=[[p,'電話','tel:'+p.replace(/[^\d+]/g,'')],[em,'メール','mailto:'+em],[l,'LINE',lineUrl],[a,'地図',mapUrl],[w,'サイト',w]].filter(x=>x[0]);
+if(acts.length)m.append(el('div',{class:'acts'},...acts.map(([,lb,u])=>el('a',{href:u,...(/^https/.test(u)?{target:'_blank',rel:'noopener noreferrer'}:{})},lb))));
+const rows=[['会社',c],['役職',t],['電話',p],['メール',em],['住所',a],['LINE',l],['サイト',w]].filter(x=>x[1]);
+m.append(el('dl',{},...rows.map(([x,v])=>el('div',{},el('dt',{},x),el('dd',{},v)))));
+// 連絡先に追加：vCard を作って開く（iPhone は「新規連絡先」の画面が出る）
+const esc=s=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+const sp=s=>{const i=s.search(/[ 　]/);return i<0?[s,'']:[s.slice(0,i),s.slice(i+1).trim()]};
+const [ln,fn]=sp(n),[lk,fk]=sp(k);
+const vc=['BEGIN:VCARD','VERSION:3.0','N:'+esc(ln)+';'+esc(fn)+';;;','FN:'+esc(n),
+ k&&'X-PHONETIC-LAST-NAME:'+esc(lk),k&&fk&&'X-PHONETIC-FIRST-NAME:'+esc(fk),c&&'ORG:'+esc(c),t&&'TITLE:'+esc(t),
+ p&&'TEL;TYPE=CELL:'+esc(p),em&&'EMAIL;TYPE=INTERNET:'+esc(em),a&&'ADR;TYPE=WORK:;;'+esc(a)+';;;;',w&&'URL:'+esc(w),l&&'NOTE:LINE '+esc(l),'END:VCARD'].filter(Boolean).join('\r\n');
+const add=el('a',{class:'b b1',href:'data:text/vcard;charset=utf-8,'+encodeURIComponent(vc),download:(n||'名刺')+'.vcf'},'連絡先に追加');
+m.append(add);
+m.append(el('p',{class:'s'},'この名刺はスマホのアプリ「Scanfect」で作られました。内容はこのリンクの中だけにあり、どこにも保存されていません。'));
+})();
+</script></body></html>
