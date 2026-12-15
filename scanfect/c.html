@@ -17,7 +17,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,
 main{max-width:480px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px 120px;display:flex;flex-direction:column;gap:14px}
 button,a.b{font:inherit;color:inherit;border:0;cursor:pointer;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 h1{font-size:22px;line-height:1.35;margin:4px 0 0}h2{font-size:16px;margin:4px 0 0}
-.mei{aspect-ratio:91/55;background:light-dark(#fff,#f3f1ea);color:#1b2230;border-radius:8px;padding:16px 20px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgb(20 35 70/.16)}
+.mei{--cc:#2b4c7e;position:relative;overflow:hidden;aspect-ratio:91/55;background:light-dark(#fff,#f3f1ea);color:#1b2230;border-radius:8px;padding:16px 20px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgb(20 35 70/.16)}
+.mei .hd{color:var(--cc)}
+.mei.center{text-align:center}.mei.center .hd{justify-content:center}.mei.center .mid{align-items:center}.mei.center .mid::after{content:"";width:28px;height:2px;border-radius:1px;background:var(--cc);margin-top:6px}
+.mei.band{padding-left:34px}.mei.band::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--cc)}
+.mei.solid{background:var(--cc);color:#fff}.mei.solid .hd{color:#fff}.mei.solid .ti,.mei.solid .kn{color:rgb(255 255 255/.8)}
 .hd{font-size:14px;font-weight:700;display:flex;gap:9px;align-items:center}.hd img{width:36px;height:36px;border-radius:6px;object-fit:cover}.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
 .ti,.kn{font-size:12px;color:#5f687a}.nm{font-size:25px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.ct{font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}.acts a{min-height:48px;border-radius:12px;background:var(--soft);color:var(--ac);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -70,6 +74,11 @@ const ios=/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend'in docu
 const str=v=>typeof v==='string'?v.slice(0,300):'';
 // リンクの中の文字（すぐ出せる）。サーバーから最新が届いたら置きかえる
 let C={name:str(d.n),kana:str(d.k),company:str(d.c),title:str(d.t),tel:str(d.p),email:str(d.m),addr:str(d.a),line:str(d.l),web:str(d.w),logo:'',photos:[]};
+// 名刺の見た目（アプリの src/design.ts・サーバーと同じ）。[名刺とボタンの色, 暗い画面のボタンの色]
+const COLORS={navy:['#2b4c7e','#8fb0e6'],sumi:['#2a2f38','#c9ced8'],shu:['#b8402f','#f08a76'],midori:['#2f6b4f','#7cc3a0'],cha:['#7a4f2a','#d6a77a'],fuji:['#5b4a8a','#b3a3e6']};
+const LAYOUTS=['std','center','band','solid'];
+const style=v=>({layout:LAYOUTS.includes(v&&v.layout)?v.layout:'std',color:COLORS[v&&v.color]?v.color:'navy'});
+{const y=typeof d.y==='string'?d.y.split('.'):[];C.style=style({layout:y[0],color:y[1]})}
 const photo=pid=>API+'/cards/'+id+'/photos/'+encodeURIComponent(pid)+'.jpg';
 
 function draw(){
@@ -78,9 +87,13 @@ function draw(){
  const lineUrl=l?(/^https?:\/\//i.test(l)?l:'https://line.me/R/ti/p/'+(l.startsWith('@')?'@'+encodeURIComponent(l.slice(1)):'~'+encodeURIComponent(l))):'';
  const mapUrl=a?(ios?'https://maps.apple.com/?q=':'https://www.google.com/maps/search/?api=1&query=')+encodeURIComponent(a):'';
  document.title=n+' さんの名刺｜Scanfect';
+ // 選んだ色をページのボタンにも使う（自分のお店のページらしく）
+ const st=style(C.style),[cm,cl]=COLORS[st.color],R=document.documentElement.style;
+ R.setProperty('--ac','light-dark('+cm+','+cl+')');
+ R.setProperty('--soft','light-dark(color-mix(in srgb,'+cm+' 13%,#fff),color-mix(in srgb,'+cl+' 20%,#1a202b))');
  m.textContent='';
  m.append(el('h1',{},n+' さんの名刺'));
- m.append(el('div',{class:'mei',role:'img','aria-label':[c,t,n].filter(Boolean).join(' ')+' の名刺'},
+ m.append(el('div',{class:'mei '+st.layout,style:'--cc:'+cm,role:'img','aria-label':[c,t,n].filter(Boolean).join(' ')+' の名刺'},
   el('div',{class:'hd'},C.logo?el('img',{src:photo(C.logo),alt:''}):null,c),
   el('div',{class:'mid'},t?el('div',{class:'ti'},t):null,el('div',{class:'nm'},n),k?el('div',{class:'kn'},k):null),
   ...[p,em,a].filter(Boolean).map(v=>el('div',{class:'ct'},v))));
