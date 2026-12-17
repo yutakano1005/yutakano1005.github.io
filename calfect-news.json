@@ -1,0 +1,11 @@
+{"items":[
+{"id":"2026-12-17-release","date":"2026-12-17","kind":"release",
+ "title":{"ja":"12月17日の更新","en":"December 17 update","zh":"12 月 17 日的更新","ko":"12월 17일 업데이트"},
+ "body":{"ja":"・「Calfect からのお知らせ」ができました。新しいことや大事なお知らせは、ここ（設定のいちばん上）でお知らせします\n・新しい神さまのシリーズが出たとき、守り神の画面でお知らせするようにしました\n・一服の時間の外では、お茶とおやつを出さないようにしました\n・予定の画面を開いたまま、ほかのアプリからしばらくして戻ると、白い画面で動かなくなることがあったのを直しました",
+         "en":"- New: News from Calfect. Updates and important notices now appear here (top of Settings)\n- New guardian series are now announced on the guardian screen\n- Tea and snacks only appear during break times\n- Fixed a blank screen that could appear when returning to an open event after a while",
+         "zh":"・新增「Calfect 的公告」。新功能與重要通知會在這裡（設定最上方）告訴您\n・推出新的神明系列時，會在守護神畫面通知\n・休息時間以外不再端出茶和點心\n・修正開著行程畫面離開一陣子再回來時，畫面變白無法操作的問題",
+         "ko":"・「Calfect 소식」이 생겼어요. 새 기능과 중요한 소식은 여기(설정 맨 위)에서 알려 드려요\n・새 수호신 시리즈가 나오면 수호신 화면에서 알려 드려요\n・휴식 시간이 아닐 때는 차와 간식을 내지 않아요\n・일정 화면을 연 채 잠시 다른 앱에 갔다 오면 하얀 화면에서 멈추던 문제를 고쳤어요"}},
+{"id":"2026-12-17-gyoji","date":"2026-12-17","kind":"god",
+ "title":{"ja":"行事の神さまが来ました","en":"Festival Gods have arrived","zh":"節慶之神來了","ko":"명절의 신이 왔어요"},
+ "body":{"ja":"お正月・節分・こどもの日・七夕・お月見。季節の行事の神さま5体と、シークレットが1体。まもりみくじで出会えます。","en":"Five gods of seasonal festivals (New Year, Setsubun, Children's Day, Tanabata and moon viewing), plus one secret guardian. Meet them in the omikuji.","zh":"新年、節分、兒童節、七夕、賞月。5 位季節節慶之神，以及 1 位隱藏神明。可在守護御神籤遇見。","ko":"설날・세쓰분・어린이날・칠석・달맞이. 계절 행사의 신 5명과 시크릿 1명. 수호신 오미쿠지에서 만날 수 있어요."}}
+]}
