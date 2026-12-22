@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calfect｜YUTAKANO</title>
-<meta name="description" content="Calfect（カルフェクト）は、月表示と選んだ日の予定を1画面で見られるカレンダーアプリです。">
+<title>Calfect（カルフェクト）予定と天気が1画面で見られるカレンダー｜YUTAKANO</title>
+<meta name="description" content="Calfect（カルフェクト）は、月のカレンダーとその日の予定、天気を1画面で見られる無料のカレンダー・予定表アプリです。スタンプで予定をすぐ入れられ、Googleカレンダー・iCloudとも連携。iPhone と Android に対応。">
+<meta property="og:title" content="Calfect｜予定と天気が1画面で見られるカレンダー">
+<meta property="og:description" content="月のカレンダー・その日の予定・天気を1画面に。スタンプで予定をすぐ入力。iPhone・Android 対応の無料アプリ。">
+<meta property="og:image" content="https://yutakano1005.github.io/icon.png">
+<meta property="og:url" content="https://yutakano1005.github.io/">
+<meta name="apple-itunes-app" content="app-id=6821611242">
 <link rel="icon" href="icon.png">
 <style>
-:root { --bg:#ffffff; --fg:#1b2230; --muted:#6b7486; --line:#e2e5ec; --accent:#2b4c7e; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg:#11151d; --fg:#e8ebf1; --muted:#939bab; --line:#2a3140; --accent:#8fb0e6; color-scheme: dark; } }
+:root { --bg:#ffffff; --fg:#1b2230; --muted:#6b7486; --line:#e2e5ec; --accent:#2b4c7e; --btn:#1b2230; --btnfg:#ffffff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#11151d; --fg:#e8ebf1; --muted:#939bab; --line:#2a3140; --accent:#8fb0e6; --btn:#e8ebf1; --btnfg:#11151d; color-scheme: dark; } }
 body { margin:0; background:var(--bg); color:var(--fg); font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif; line-height:1.8; font-size:15px; }
 main { max-width:720px; margin:0 auto; padding:40px 16px 64px; }
-.app { display:flex; gap:16px; align-items:center; margin-bottom:24px; }
+.app { display:flex; gap:16px; align-items:center; margin-bottom:20px; }
 .app img { width:88px; height:88px; border-radius:20px; border:1px solid var(--line); }
-h1 { font-size:26px; margin:0; }
+h1 { font-size:26px; margin:0; line-height:1.3; }
 .sub { color:var(--muted); margin:0; font-size:14px; }
+.lead { font-size:17px; font-weight:700; margin:0 0 8px; }
+.stores { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 8px; }
+.stores a { display:inline-flex; flex-direction:column; justify-content:center; min-width:200px; padding:8px 18px; border-radius:10px; background:var(--btn); color:var(--btnfg); text-decoration:none; line-height:1.3; }
+.stores small { font-size:11px; opacity:.8; }
+.stores b { font-size:17px; }
+.note { color:var(--muted); font-size:13px; margin:0; }
 h2 { font-size:17px; margin:32px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
 a { color:var(--accent); }
 ul { padding-left:20px; }
@@ -28,11 +39,30 @@ footer { margin-top:48px; color:var(--muted); font-size:13px; }
   <img src="icon.png" alt="Calfect のアイコン">
   <div>
     <h1>Calfect</h1>
-    <p class="sub">カルフェクト｜カレンダーアプリ</p>
+    <p class="sub">カルフェクト｜カレンダー・予定表・天気</p>
   </div>
 </div>
 
-<p>月の表示と、選んだ日の予定（内容と場所）を1つの画面で見られるカレンダーアプリです。iCloud・Google・Outlook のカレンダーをまとめて表示し、天気予報や雨雲レーダー、毎日育つ守り神も楽しめます。</p>
+<p class="lead">予定と天気が、1画面で。</p>
+<p>月のカレンダーと、選んだ日の予定（内容と場所）、その日の天気を1つの画面で見られるカレンダーアプリです。よく使う予定はスタンプでポンと入れられ、iCloud・Google・Outlook のカレンダーもまとめて表示します。会員登録はいりません。</p>
+
+<div class="stores">
+  <a href="https://apps.apple.com/jp/app/id6821611242"><small>iPhone・iPad</small><b>App Store で入手</b></a>
+  <a href="https://play.google.com/store/apps/details?id=com.yutakano.mycalendarg"><small>Android</small><b>Google Play で入手</b></a>
+</div>
+<p class="note">基本の機能は無料です（広告あり）。広告なしと追加の機能は Calfect Premium で。</p>
+
+<h2>できること</h2>
+<ul>
+  <li>月のカレンダーと、その日の予定を1画面に。日・週・月・年の表示</li>
+  <li>スタンプで予定をすぐ入力。月ごとの回数・時間の集計</li>
+  <li>天気予報・週間予報・雨雲レーダー・台風の進路</li>
+  <li>六曜・祝日・やること（ToDo）・記念日・ウィジェット</li>
+  <li>毎日開くと育つ守り神と、星空</li>
+</ul>
+
+<h2>外で働く方へ</h2>
+<p>雨の日がカレンダーでひと目でわかり、段取り替えは前の日に決められます。現場ごとのスタンプで日数・時間を数え、稼働報告を PDF にして送ることもできます（Premium）。</p>
 
 <h2>ページ</h2>
 <ul>
