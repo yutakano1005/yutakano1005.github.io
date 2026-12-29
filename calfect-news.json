@@ -1,4 +1,10 @@
 {"items":[
+{"id":"2026-12-30-ad-size","date":"2026-12-30","kind":"release",
+ "title":{"ja":"広告を小さくしました","en":"Smaller ads","zh":"廣告變小了","ko":"광고를 작게 줄였어요"},
+ "body":{"ja":"「広告で予定が見えにくい」というご意見をいただき、画面の下の広告の高さを約半分にしました。変わっていないときは、アプリを一度閉じて開き直してください。ご意見ありがとうございました。",
+         "en":"We heard that ads were making events hard to see, so we cut the height of the ad at the bottom of the screen by about half. If nothing has changed, please close the app and open it again. Thank you for your feedback.",
+         "zh":"我們收到「廣告讓行程不容易看清楚」的意見，因此將畫面下方廣告的高度縮小約一半。如果沒有變化，請先關閉 App 再重新開啟。感謝您的意見。",
+         "ko":"광고 때문에 일정이 잘 안 보인다는 의견을 받고, 화면 아래 광고의 높이를 절반 정도로 줄였어요. 바뀌지 않았다면 앱을 완전히 닫았다가 다시 열어 주세요. 의견 감사합니다."}},
 {"id":"2026-12-17-release","date":"2026-12-17","kind":"release",
  "title":{"ja":"12月17日の更新","en":"December 17 update","zh":"12 月 17 日的更新","ko":"12월 17일 업데이트"},
  "body":{"ja":"・「Calfect からのお知らせ」ができました。新しいことや大事なお知らせは、ここ（設定のいちばん上）でお知らせします\n・新しい神さまのシリーズが出たとき、守り神の画面でお知らせするようにしました\n・一服の時間の外では、お茶とおやつを出さないようにしました\n・予定の画面を開いたまま、ほかのアプリからしばらくして戻ると、白い画面で動かなくなることがあったのを直しました",
