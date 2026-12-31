@@ -1,4 +1,10 @@
 {"items":[
+{"id":"2026-12-31-replies","date":"2026-12-31","kind":"release",
+ "title":{"ja":"ご意見箱にお返事が届くようになりました","en":"Replies now arrive in the Suggestion box","zh":"意見箱現在可以收到回覆了","ko":"의견함에서 답변을 받을 수 있어요"},
+ "body":{"ja":"設定の「その他」→「ご意見箱」から送っていただいたご意見に、アプリの中でお返事できるようになりました。お名前や連絡先はいりません。すべてのご意見にはお返事できませんが、必ず読んでいます。",
+         "en":"We can now reply inside the app to messages you send from Settings > Other > Suggestion box. No name or contact details needed. We can't reply to every message, but we read them all.",
+         "zh":"您從設定的「其他」→「意見箱」送出的意見，我們現在可以在 App 內回覆了。不需要姓名或聯絡方式。雖然無法回覆每一則意見，但我們一定會閱讀。",
+         "ko":"설정의 '기타' → '의견함'에서 보내 주신 의견에 앱 안에서 답변해 드릴 수 있게 되었어요. 이름이나 연락처는 필요 없어요. 모든 의견에 답변해 드리지는 못하지만, 빠짐없이 읽고 있어요."}},
 {"id":"2026-12-30-ad-size","date":"2026-12-30","kind":"release",
  "title":{"ja":"広告を小さくしました","en":"Smaller ads","zh":"廣告變小了","ko":"광고를 작게 줄였어요"},
  "body":{"ja":"「広告で予定が見えにくい」というご意見をいただき、画面の下の広告の高さを約半分にしました。変わっていないときは、アプリを一度閉じて開き直してください。ご意見ありがとうございました。",
