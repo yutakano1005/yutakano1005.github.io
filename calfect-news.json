@@ -1,4 +1,10 @@
 {"items":[
+{"id":"2027-01-01-kyoyu","date":"2027-01-01","kind":"release",
+ "title":{"ja":"家族や仲間と、カレンダーを共有できるようになりました","en":"Share a calendar with family and friends","zh":"可以和家人朋友共享行事曆了","ko":"가족·친구와 캘린더를 공유할 수 있어요"},
+ "body":{"ja":"右上の ☰ →「共有カレンダー」で作り、招待リンクか QR コードを送るだけ。会員登録はいりません。\n共有カレンダーに入れた予定だけが相手に見え、ほかの予定は見えません。無料で1つ作れて（5人まで）、参加はいくつでも無料です。\n☰ に見当たらないときは、アプリを一度閉じて開き直すか、ストアで最新版に更新してください。",
+         "en":"Tap ☰ at the top right > Shared calendars to create one, then send an invite link or QR code. No sign-up needed.\nOthers see only the events you put in the shared calendar, never your other events. You can create one for free (up to 5 people), and joining is always free.\nIf you don't see it in ☰, close the app and open it again, or update to the latest version from the store.",
+         "zh":"點右上角的 ☰ →「共享行事曆」建立，再傳送邀請連結或 QR 碼即可，不需要註冊。\n對方只看得到放進共享行事曆的行程，看不到您的其他行程。可免費建立 1 個（最多 5 人），參加則不限數量、完全免費。\n如果在 ☰ 裡找不到，請先關閉 App 再重新開啟，或到商店更新至最新版本。",
+         "ko":"오른쪽 위 ☰ → '공유 캘린더'에서 만들고, 초대 링크나 QR 코드를 보내기만 하면 돼요. 회원 가입은 필요 없어요.\n공유 캘린더에 넣은 일정만 상대에게 보이고, 다른 일정은 보이지 않아요. 무료로 1개를 만들 수 있고(5명까지), 참여는 몇 개든 무료예요.\n☰에 보이지 않으면 앱을 완전히 닫았다가 다시 열거나, 스토어에서 최신 버전으로 업데이트해 주세요."}},
 {"id":"2026-12-31-replies","date":"2026-12-31","kind":"release",
  "title":{"ja":"ご意見箱にお返事が届くようになりました","en":"Replies now arrive in the Suggestion box","zh":"意見箱現在可以收到回覆了","ko":"의견함에서 답변을 받을 수 있어요"},
  "body":{"ja":"設定の「その他」→「ご意見箱」から送っていただいたご意見に、アプリの中でお返事できるようになりました。お名前や連絡先はいりません。すべてのご意見にはお返事できませんが、必ず読んでいます。",
